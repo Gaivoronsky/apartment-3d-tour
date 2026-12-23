@@ -1,6 +1,6 @@
 # apartment-3d-tour
 
-A skill for Claude that turns a floor plan and a description of the residential complex into an interactive 3D tour: a single web page you can open on a phone or a computer.
+A skill for Claude, ChatGPT and Codex that turns a floor plan and a description of the residential complex into an interactive 3D tour: a single web page you can open on a phone or a computer.
 
 ![A day in the apartment: the sun crosses the rooms, the lamps come on in the evening](docs/day.gif)
 
@@ -19,25 +19,43 @@ A skill for Claude that turns a floor plan and a description of the residential 
 | ![Autumn sun in the children's room](docs/sun-patch.jpg) | ![The building from the street](docs/house.jpg) |
 | ![The complex in summer](docs/complex-summer.jpg) | ![The complex in winter](docs/complex-winter.jpg) |
 
-<p>
-  <img src="docs/phone-plan.jpg" width="260" alt="The apartment on a phone">
-  <img src="docs/phone-walk.jpg" width="260" alt="The walk on a phone">
-</p>
-
 Everything in the pictures is the made-up example that comes with the skill: a 61 m² apartment in a complex called Pine Shore.
 
 ## Install
 
-**Claude app.** Download [apartment-3d-tour.skill](https://github.com/Gaivoronsky/apartment-3d-tour/raw/main/apartment-3d-tour.skill) and upload it in the settings, in the section for skills.
+The skill was built and tested in Claude. ChatGPT and Codex read the same `SKILL.md` format, but it has not been tried there yet. Building the page takes only Python. The checks and the soft light also need Node, Chromium and gcc; without them the page still works, with flatter light.
 
-**Claude Code.**
+### Claude
+
+**App.** Download [apartment-3d-tour.skill](https://github.com/Gaivoronsky/apartment-3d-tour/raw/main/apartment-3d-tour.skill) and upload it in the settings, in the section for skills.
+
+**Claude Code.** Run:
 
 ```bash
 claude plugin marketplace add Gaivoronsky/apartment-3d-tour
 claude plugin install apartment-3d-tour@gaivoronsky
 ```
 
-**By hand.** Copy the folder `skills/apartment-3d-tour` to `~/.claude/skills/`.
+Or copy the folder `skills/apartment-3d-tour` to `~/.claude/skills/`.
+
+### ChatGPT
+
+1. Download [apartment-3d-tour.skill](https://github.com/Gaivoronsky/apartment-3d-tour/raw/main/apartment-3d-tour.skill).
+2. In ChatGPT open **Plugins**, then the **Skills** tab.
+3. Choose **Add**, then **Upload from your computer**, and pick the file. It is an ordinary ZIP archive: if the window accepts only `.zip`, rename it.
+4. In a new chat type `@`, select the skill and attach your floor plan.
+
+OpenAI offers skills on the Business, Enterprise, Healthcare and Edu plans, and a workspace admin can switch uploads off. See [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt).
+
+### Codex
+
+```bash
+git clone --depth 1 https://github.com/Gaivoronsky/apartment-3d-tour
+mkdir -p ~/.agents/skills
+cp -r apartment-3d-tour/skills/apartment-3d-tour ~/.agents/skills/
+```
+
+Then mention it as `$apartment-3d-tour`.
 
 ## Use
 
@@ -49,11 +67,11 @@ Attach a floor plan and write in plain words, for example:
 
 > When does the bedroom get sun in winter?
 
-The more is known, the closer the model: wall sizes, ceiling height, floor, compass directions, city. Claude assumes what is missing and lists the assumptions.
+The more is known, the closer the model: wall sizes, ceiling height, floor, compass directions, city. The assistant assumes what is missing and lists the assumptions.
 
-The page can speak English, Russian or another language. Claude picks the one you write in, and a new language is one JSON file with translations.
+The page can speak English, Russian or another language. It follows the one you write in, and a new language is one JSON file with translations.
 
-## Try it without Claude
+## Try it without an assistant
 
 You need Node and Python with Pillow and numpy, Playwright with Chromium for the pictures and checks, and gcc for baking the light.
 
@@ -72,7 +90,7 @@ Open the page through any local server, for example `python3 -m http.server -d /
 
 | Path | What is there |
 |---|---|
-| `SKILL.md` | the order of work for Claude |
+| `SKILL.md` | the order of work for the assistant |
 | `references/` | from a plan to coordinates, layout rules, data format, light and checks |
 | `assets/engine/` | the engine of the page, on three.js r128 |
 | `assets/demo/` | the made-up example |
