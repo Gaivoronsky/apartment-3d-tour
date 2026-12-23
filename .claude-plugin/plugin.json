@@ -1,0 +1,10 @@
+{
+  "name": "apartment-3d-tour",
+  "version": "1.2.0",
+  "description": "Turns a floor plan into an interactive 3D tour of the apartment and its residential complex: furniture, designs, a walk inside and outside, and the real sun by clock and date.",
+  "author": { "name": "Alexander Gaivoronsky", "url": "https://github.com/Gaivoronsky" },
+  "homepage": "https://github.com/Gaivoronsky/apartment-3d-tour",
+  "repository": "https://github.com/Gaivoronsky/apartment-3d-tour",
+  "license": "MIT",
+  "keywords": ["floor-plan", "3d", "threejs", "interior-design", "real-estate", "sunlight", "claude-skill"]
+}

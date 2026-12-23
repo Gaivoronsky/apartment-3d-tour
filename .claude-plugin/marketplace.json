@@ -1,0 +1,12 @@
+{
+  "name": "gaivoronsky",
+  "description": "Skills for Claude",
+  "owner": { "name": "Alexander Gaivoronsky" },
+  "plugins": [
+    {
+      "name": "apartment-3d-tour",
+      "source": "./",
+      "description": "Interactive 3D tour of an apartment and its residential complex, made from a floor plan"
+    }
+  ]
+}
